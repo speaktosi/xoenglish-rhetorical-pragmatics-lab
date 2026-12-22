@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>English Rhetorical Questions &amp; Conversational Dominance Explorer (4.84M-Sentence Corpus) | XO English</title>
+<meta name="description" content="Interactive pragmatics lab based on 4,842,274 real English sentences: filter 24 rhetorical question frames by conversational trap, moral guilt-tripping, sarcasm, and public oratory, and practice the 3-stage escalation + 3s pause cadence.">
+<link rel="canonical" href="https://xoenglish-rhetorical-pragmatics-lab.vercel.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"XO English Rhetorical Questions & Pragmatic Stance Explorer","url":"https://xoenglish-rhetorical-pragmatics-lab.vercel.app/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"author":{"@type":"Person","name":"Owen Lee","url":"https://orcid.org/0009-0003-8638-2870"},"isBasedOn":"https://www.xoenglish.com/research/rhetorical-questions-pragmatics-corpus-study/"}</script>
+<style>
+:root{--bg:#0b0f19;--card:#131a2a;--raise:#1a2338;--line:#26324d;--ink:#eef2ff;--muted:#9aa6c4;--acc:#38bdf8;--acc2:#a78bfa;--warn:#f59e0b;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);background:rgba(11,15,25,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nav{margin-left:auto;display:flex;gap:15px;font-size:14px;flex-wrap:wrap}
+.nav a{color:var(--muted)}.nav a:hover{color:var(--acc)}
+main{max-width:1120px;margin:0 auto;padding:36px 22px 72px}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--acc);margin-bottom:10px}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin-bottom:10px}
+.sub{color:var(--muted);font-size:16.5px;max-width:860px;margin-bottom:24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fbtn{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer}
+.fbtn.active{background:var(--acc);color:#062030;border-color:var(--acc)}
+.search-in{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:38px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rtitle{font-size:17px;font-weight:700;color:var(--ink)}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--raise);color:var(--acc);white-space:nowrap}
+.rfn{font-size:13px;color:var(--muted)}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--raise)}
+.bsp{background:var(--acc)}.btk{background:var(--acc2)}.bbk{background:var(--warn)}
+.rmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.quote{font-size:12.8px;background:var(--raise);padding:8px 10px;border-radius:8px;color:#dbeafe;font-style:italic}
+.coach-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:34px}
+.coach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.coach-in{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13.5px}
+.pbtn{background:var(--ok);color:#052e1c;border:0;padding:10px 18px;border-radius:9px;font-weight:700;cursor:pointer;font-size:14px}
+.out-box{margin-top:14px;padding:14px;border-radius:10px;background:var(--raise);border-left:4px solid var(--ok);font-size:15px}
+footer{border-top:1px solid var(--line);padding:26px 22px;font-size:13.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="https://www.xoenglish.com" style="font-weight:800;font-size:18px;color:var(--ink)">XO English</a>
+    <nav class="nav">
+      <a href="https://www.xoenglish.com/research/rhetorical-questions-pragmatics-corpus-study/">Paper #3 Study</a>
+      <a href="https://www.xoenglish.com/research/">All Research</a>
+      <a href="https://www.xoenglish.com/corpus/">4.84M Corpus</a>
+      <a href="https://www.xoenglish.com/tools/">Micro-Tools</a>
+      <a href="https://www.xoenglish.com/phrasebook/">Phrasebook</a>
+      <a href="https://www.xoenglish.com/teachers/">Teachers Hub</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="badge">Empirical Pragmatics Micro-Tool · Based on 4,842,274 Sentences</div>
+  <h1>English Rhetorical Questions &amp; Conversational Dominance Explorer</h1>
+  <p class="sub">Why do interpersonal floor-seizing traps like <em>"Since when do you...?"</em> appear <strong>100.0% in TV &amp; movie dialogue</strong> (0% in TED speeches, 0% in textbooks) while using <strong>0.0% GRE vocabulary</strong>? Filter all 24 empirically audited frames from <a href="https://www.xoenglish.com/research/rhetorical-questions-pragmatics-corpus-study/">Working Paper XOE-WP-2026-03</a> (by Owen Lee, <a href="https://orcid.org/0009-0003-8638-2870">ORCID 0009-0003-8638-2870</a>), inspect real scenes from <a href="https://www.xoenglish.com/tv/desperate-housewives/"><em>Desperate Housewives</em></a>, and rehearse the 3-stage cadence below.</p>
+
+  <div class="filters">
+    <button class="fbtn active" onclick="setFilter('ALL', this)">All 24 Frames (3,697 Hits)</button>
+    <button class="fbtn" onclick="setFilter('A_Floor_Seizing', this)">Cluster A: Floor-Seizing Traps (92.5% Screen)</button>
+    <button class="fbtn" onclick="setFilter('B_Guilt_Moral', this)">Cluster B: Guilt &amp; Moral Reversal</button>
+    <button class="fbtn" onclick="setFilter('C_Local_Polarity', this)">Cluster C: Tier-1 Sarcasm</button>
+    <button class="fbtn" onclick="setFilter('D_Oratorical_Summit', this)">Cluster D: TED &amp; Classical Oratory</button>
+    <input id="qbox" class="search-in" type="search" placeholder="Filter phrase or function..." oninput="renderCards()">
+  </div>
+
+  <div id="cards" class="grid"></div>
+
+  <section class="coach-box">
+    <h2 style="font-size:20px;margin-bottom:6px">Interactive 3-Stage Escalation &amp; 3-Second Prosodic Pause Builder</h2>
+    <p style="color:var(--muted);font-size:14px">Modeled on Bree Van de Kamp's 180&deg; moral reversal (<a href="https://www.xoenglish.com/ep/desperate-housewives/s01e02/"><em>Desperate Housewives</em> S01E02 @ 29:42</a>) and Rex's double-bind trap (<a href="https://www.xoenglish.com/ep/desperate-housewives/s01e01/">S01E01 @ 31:45</a>): never fire a high-stakes rhetorical question cold—stack three parallel facts first, deliver a simple A1/A2 climax question, and hold a 3-second silent pause.</p>
+    <div class="coach-grid">
+      <div><label style="font-size:12px;color:var(--muted)">Stage 1 · Parallel Fact / Effort #1</label><input id="p1" class="coach-in" value="I stayed late every night rewriting the client deck,"></div>
+      <div><label style="font-size:12px;color:var(--muted)">Stage 1 · Parallel Fact / Effort #2</label><input id="p2" class="coach-in" value="I covered every weekend deployment without complaint,"></div>
+      <div><label style="font-size:12px;color:var(--muted)">Stage 2 · Climax Rhetorical Question</label><input id="p3" class="coach-in" value="Did anyone even once think to ask what support our team needed?"></div>
+    </div>
+    <button class="pbtn" onclick="runCadence()">Assemble &amp; Practice 3-Second Oratorical Pause</button>
+    <div id="cadenceOut" class="out-box" style="display:none"></div>
+  </section>
+
+  <section class="coach-box">
+    <h2 style="font-size:19px;margin-bottom:8px">Timestamped Audiovisual Case Anchors &amp; Open Datasets</h2>
+    <ul style="padding-left:20px;color:var(--muted);font-size:14.2px">
+      <li><a href="https://www.xoenglish.com/ep/desperate-housewives/s01e01/"><strong>Desperate Housewives S01E01 @ 31:45</strong></a> — Floor-seizing trap (<em>"Since when do you make mistakes?"</em> &rarr; <em>"What's that supposed to mean?"</em> &rarr; 3&times; <em>"I'm sick of..."</em> &rarr; <em>"Where's the woman I fell in love with?"</em>).</li>
+      <li><a href="https://www.xoenglish.com/ep/desperate-housewives/s01e02/"><strong>Desperate Housewives S01E02 @ 29:42</strong></a> — Zero-jargon 8-word moral high-ground flip (<em>"Did he even ever think to say thank you?"</em>).</li>
+      <li><a href="https://www.xoenglish.com/ep/desperate-housewives/s01e19/"><strong>Desperate Housewives S01E19 @ 10:51</strong></a> — Tier-1 local polarity tension defusal (<em>"Boy, with all this passion, isn't it a shame we're not having sex?"</em>).</li>
+      <li><strong>Companion Studies &amp; DOIs:</strong> <a href="https://doi.org/10.5281/zenodo.25446315">Zenodo DOI 10.5281/zenodo.25446315</a> · <a href="https://doi.org/10.6084/m9.figshare.35444551">Figshare DOI 10.6084/m9.figshare.35444551</a> · <a href="https://doi.org/10.17613/5zthy-eaf47">KCWorks DOI 10.17613/5zthy-eaf47</a> · <a href="https://www.xoenglish.com/research/exam-lexicon-register-and-pronoun-slot-study/">Working Paper XOE-WP-2026-02</a> · <a href="https://github.com/xoenglish/rhetorical-questions-pragmatics-corpus">GitHub CC BY 4.0 Replication Repo</a>.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  Built by <strong>Owen Lee</strong> (<a href="https://orcid.org/0009-0003-8638-2870">ORCID 0009-0003-8638-2870</a>) · Powered by the <a href="https://www.xoenglish.com/">XO English</a> 4.84M-Sentence Multimodal Corpus · <a href="https://www.xoenglish.com/docs/api/">Open API &amp; MCP</a> · CC BY 4.0
+</footer>
+<script>
+const ITEMS = [{"id": "RQ01", "cluster": "A_Floor_Seizing", "frame": "Since when do you ...?", "query": "since when do you", "fn": "Presuppositional habit challenge forcing addressee repair", "lecture": true, "total": 97, "tv": 82, "film": 15, "speech": 0, "book": 0, "scr_pct": 100.0, "tlk_pct": 0.0, "bk_pct": 0.0, "url": "https://www.xoenglish.com/search/?q=%22since%20when%20do%20you%22", "sample": {"register": "tv", "work": "The News Room", "work_slug": "the-news-room", "season": 3, "episode": 6, "timestamp": "07:19", "text": "Since when do you listen to country?"}}, {"id": "RQ02", "cluster": "A_Floor_Seizing", "frame": "What's that supposed to mean?", "query": "what's that supposed to mean", "fn": "Forced defensive repair turn surrendering conversational floor", "lecture": true, "total": 36, "tv": 18, "film": 17, "speech": 1, "book": 0, "scr_pct": 97.22, "tlk_pct": 2.78, "bk_pct": 0.0, "url": "https://www.xoenglish.com/search/?q=%22what%27s%20that%20supposed%20to%20mean%22", "sample": {"register": "tv", "work": "Young Sheldon", "work_slug": "young-sheldon", "season": 5, "episode": 21, "timestamp": null, "text": "- What's that supposed to mean?"}}, {"id": "RQ03", "cluster": "A_Floor_Seizing", "frame": "Who do you think you are?", "query": "who do you think you are", "fn": "Status & epistemic standing disqualification", "lecture": false, "total": 18, "tv": 8, "film": 8, "speech": 2, "book": 0, "scr_pct": 88.89, "tlk_pct": 11.11, "bk_pct": 0.0, "url": "https://www.xoenglish.com/search/?q=%22who%20do%20you%20think%20you%20are%22", "sample": {"register": "tv", "work": "House of Cards", "work_slug": "house-of-cards", "season": 5, "episode": 5, "timestamp": "17:05", "text": "Who do you think you are?"}}, {"id": "RQ04", "cluster": "A_Floor_Seizing", "frame": "Do you have any idea ...?", "query": "do you have any idea", "fn": "Epistemic asymmetry & consequence indictment", "lecture": false, "total": 235, "tv": 159, "film": 67, "speech": 7, "book": 2, "scr_pct": 96.17, "tlk_pct": 2.98, "bk_pct": 0.85, "url": "https://www.xoenglish.com/search/?q=%22do%20you%20have%20any%20idea%22", "sample": {"register": "tv", "work": "Downton Abbey", "work_slug": "downton-abbey", "season": 1, "episode": 3, "timestamp": "28:03", "text": "Do you have any idea what you're asking?"}}, {"id": "RQ05", "cluster": "A_Floor_Seizing", "frame": "What makes you think ...?", "query": "what makes you think", "fn": "Premise invalidation & warrant challenge", "lecture": true, "total": 273, "tv": 140, "film": 57, "speech": 5, "book": 71, "scr_pct": 72.16, "tlk_pct": 1.83, "bk_pct": 26.01, "url": "https://www.xoenglish.com/search/?q=%22what%20makes%20you%20think%22", "sample": {"register": "tv", "work": "Downton Abbey", "work_slug": "downton-abbey", "season": 1, "episode": 3, "timestamp": "08:09", "text": "What makes you think we'll wait till then?"}}, {"id": "RQ06", "cluster": "A_Floor_Seizing", "frame": "Are you out of your mind?", "query": "are you out of your mind", "fn": "Rationality disqualification & face-threatening shock", "lecture": false, "total": 46, "tv": 25, "film": 15, "speech": 0, "book": 6, "scr_pct": 86.96, "tlk_pct": 0.0, "bk_pct": 13.04, "url": "https://www.xoenglish.com/search/?q=%22are%20you%20out%20of%20your%20mind%22", "sample": {"register": "tv", "work": "The News Room", "work_slug": "the-news-room", "season": 3, "episode": 2, "timestamp": "45:43", "text": "Are you out of your mind?"}}, {"id": "RQ07", "cluster": "B_Guilt_Moral", "frame": "Did you even ...?", "query": "did you even", "fn": "Minimal-effort omission indictment triggering guilt", "lecture": false, "total": 95, "tv": 80, "film": 13, "speech": 2, "book": 0, "scr_pct": 97.89, "tlk_pct": 2.11, "bk_pct": 0.0, "url": "https://www.xoenglish.com/search/?q=%22did%20you%20even%22", "sample": {"register": "tv", "work": "Lie to me", "work_slug": "lie-to-me", "season": 2, "episode": 19, "timestamp": "30:10", "text": "Did you even go on a date first?"}}, {"id": "RQ08", "cluster": "B_Guilt_Moral", "frame": "Did he even (ever) ...?", "query": "did he even", "fn": "Third-person sacrifice-vs-ingratitude empathy flip-flop", "lecture": true, "total": 29, "tv": 10, "film": 0, "speech": 1, "book": 18, "scr_pct": 34.48, "tlk_pct": 3.45, "bk_pct": 62.07, "url": "https://www.xoenglish.com/search/?q=%22did%20he%20even%22", "sample": {"register": "tv", "work": "Desperate Housewives", "work_slug": "desperate-housewives", "season": 1, "episode": 2, "timestamp": "29:42", "text": "Did he even ever think to say thank you?"}}, {"id": "RQ09", "cluster": "B_Guilt_Moral", "frame": "After everything I've [done] ...?", "query": "after everything I've", "fn": "Reciprocity debt & moral ledger invocation", "lecture": false, "total": 13, "tv": 12, "film": 1, "speech": 0, "book": 0, "scr_pct": 100.0, "tlk_pct": 0.0, "bk_pct": 0.0, "url": "https://www.xoenglish.com/search/?q=%22after%20everything%20I%27ve%22", "sample": {"register": "tv", "work": "Billions", "work_slug": "billions", "season": 4, "episode": 12, "timestamp": "30:44", "text": "After everything I've done, all the plans I've laid in, why would I do that?"}}, {"id": "RQ10", "cluster": "B_Guilt_Moral", "frame": "How could you ...?", "query": "how could you", "fn": "Moral norm violation & betrayal accusation", "lecture": false, "total": 888, "tv": 397, "film": 158, "speech": 35, "book": 298, "scr_pct": 62.5, "tlk_pct": 3.94, "bk_pct": 33.56, "url": "https://www.xoenglish.com/search/?q=%22how%20could%20you%22", "sample": {"register": "tv", "work": "Downton Abbey", "work_slug": "downton-abbey", "season": 1, "episode": 7, "timestamp": "24:01", "text": "How could you not have realised they'd discover the loss at once?"}}, {"id": "RQ11", "cluster": "B_Guilt_Moral", "frame": "Is that all you [care/have to say]?", "query": "is that all you", "fn": "Moral trivialization indictment", "lecture": false, "total": 70, "tv": 22, "film": 20, "speech": 0, "book": 28, "scr_pct": 60.0, "tlk_pct": 0.0, "bk_pct": 40.0, "url": "https://www.xoenglish.com/search/?q=%22is%20that%20all%20you%22", "sample": {"register": "tv", "work": "Downton Abbey", "work_slug": "downton-abbey", "season": 6, "episode": 5, "timestamp": "32:18", "text": "Is that all you've got to say?"}}, {"id": "RQ12", "cluster": "B_Guilt_Moral", "frame": "Have you no shame?", "query": "have you no shame", "fn": "Explicit moral conscience & shame appeal", "lecture": false, "total": 11, "tv": 4, "film": 0, "speech": 0, "book": 7, "scr_pct": 36.36, "tlk_pct": 0.0, "bk_pct": 63.64, "url": "https://www.xoenglish.com/search/?q=%22have%20you%20no%20shame%22", "sample": {"register": "tv", "work": "Bojack Horseman", "work_slug": "bojack-horseman", "season": 1, "episode": 2, "timestamp": "10:32", "text": "Have you no shame, BoJack Horseman?"}}, {"id": "RQ13", "cluster": "C_Local_Polarity", "frame": "Why don't I just ...?", "query": "why don't I just", "fn": "Negative-to-affirmative sarcastic hyperbole", "lecture": true, "total": 65, "tv": 49, "film": 14, "speech": 2, "book": 0, "scr_pct": 96.92, "tlk_pct": 3.08, "bk_pct": 0.0, "url": "https://www.xoenglish.com/search/?q=%22why%20don%27t%20I%20just%22", "sample": {"register": "tv", "work": "Devious Maids", "work_slug": "devious-maids", "season": 1, "episode": 6, "timestamp": "09:06", "text": "Why don't I just give her some of the money from my trust fund?"}}, {"id": "RQ14", "cluster": "C_Local_Polarity", "frame": "How long has it been since ...?", "query": "how long has it been since", "fn": "Implied excessive duration conversational prod", "lecture": true, "total": 18, "tv": 11, "film": 3, "speech": 0, "book": 4, "scr_pct": 77.78, "tlk_pct": 0.0, "bk_pct": 22.22, "url": "https://www.xoenglish.com/search/?q=%22how%20long%20has%20it%20been%20since%22", "sample": {"register": "tv", "work": "Peaky Blinders", "work_slug": "peaky-blinders", "season": 4, "episode": 3, "timestamp": "38:00", "text": "How long has it been since you've had a bottle of M&B bitter?"}}, {"id": "RQ15", "cluster": "C_Local_Polarity", "frame": "Who cares what ...?", "query": "who cares what", "fn": "Affirmative-to-negative universal dismissal", "lecture": true, "total": 60, "tv": 42, "film": 8, "speech": 4, "book": 6, "scr_pct": 83.33, "tlk_pct": 6.67, "bk_pct": 10.0, "url": "https://www.xoenglish.com/search/?q=%22who%20cares%20what%22", "sample": {"register": "tv", "work": "Devious Maids", "work_slug": "devious-maids", "season": 3, "episode": 4, "timestamp": "12:02", "text": "Who cares what happened? I hope she's dead."}}, {"id": "RQ16", "cluster": "C_Local_Polarity", "frame": "What's the point of ...?", "query": "what's the point of", "fn": "Futility assertion via wh-interrogative", "lecture": false, "total": 97, "tv": 59, "film": 19, "speech": 18, "book": 1, "scr_pct": 80.41, "tlk_pct": 18.56, "bk_pct": 1.03, "url": "https://www.xoenglish.com/search/?q=%22what%27s%20the%20point%20of%22", "sample": {"register": "tv", "work": "Peaky Blinders", "work_slug": "peaky-blinders", "season": 6, "episode": 1, "timestamp": "41:53", "text": "What's the point of ships and planes if you can't get away?"}}, {"id": "RQ17", "cluster": "C_Local_Polarity", "frame": "Isn't it a shame ...?", "query": "isn't it a shame", "fn": "Negative polar ironic regret / tension defusal", "lecture": true, "total": 7, "tv": 2, "film": 0, "speech": 0, "book": 5, "scr_pct": 28.57, "tlk_pct": 0.0, "bk_pct": 71.43, "url": "https://www.xoenglish.com/search/?q=%22isn%27t%20it%20a%20shame%22", "sample": {"register": "tv", "work": "Friends", "work_slug": "friends", "season": 7, "episode": 20, "timestamp": "13:12", "text": "Isn't it a shame when one girl ruins it for the whole bunch?"}}, {"id": "RQ18", "cluster": "C_Local_Polarity", "frame": "Isn't it time ...?", "query": "isn't it time", "fn": "Negative polar deontic nudge", "lecture": false, "total": 32, "tv": 15, "film": 4, "speech": 5, "book": 8, "scr_pct": 59.38, "tlk_pct": 15.62, "bk_pct": 25.0, "url": "https://www.xoenglish.com/search/?q=%22isn%27t%20it%20time%22", "sample": {"register": "tv", "work": "Downton Abbey", "work_slug": "downton-abbey", "season": 3, "episode": 3, "timestamp": "21:32", "text": "Isn't it time for the dressing gong, Mr Carson?"}}, {"id": "RQ19", "cluster": "D_Oratorical_Summit", "frame": "Do we not [bleed/laugh]?", "query": "do we not", "fn": "Classical negative polar shared-humanity plea", "lecture": true, "total": 155, "tv": 2, "film": 5, "speech": 11, "book": 137, "scr_pct": 4.52, "tlk_pct": 7.1, "bk_pct": 88.39, "url": "https://www.xoenglish.com/search/?q=%22do%20we%20not%22", "sample": {"register": "tv", "work": "The Good Wife", "work_slug": "the-good-wife", "season": 6, "episode": 12, "timestamp": "06:23", "text": "How do we not rise to the bait? He's got the whole thing documented."}}, {"id": "RQ20", "cluster": "D_Oratorical_Summit", "frame": "Shall we not [revenge]?", "query": "shall we not", "fn": "Classical parallel conditional moral reciprocation", "lecture": true, "total": 86, "tv": 2, "film": 2, "speech": 0, "book": 82, "scr_pct": 4.65, "tlk_pct": 0.0, "bk_pct": 95.35, "url": "https://www.xoenglish.com/search/?q=%22shall%20we%20not%22", "sample": {"register": "tv", "work": "Pride and Prejudice", "work_slug": "pride-and-prejudice-tv-23", "season": 1, "episode": 2, "timestamp": "40:11", "text": "Shall we not have some music? I have a great desire for a song!"}}, {"id": "RQ21", "cluster": "D_Oratorical_Summit", "frame": "Who among us ...?", "query": "who among us", "fn": "Collective civic conscience & universalized negative", "lecture": true, "total": 17, "tv": 3, "film": 0, "speech": 3, "book": 11, "scr_pct": 17.65, "tlk_pct": 17.65, "bk_pct": 64.71, "url": "https://www.xoenglish.com/search/?q=%22who%20among%20us%22", "sample": {"register": "tv", "work": "Desperate Housewives", "work_slug": "desperate-housewives", "season": 7, "episode": 4, "timestamp": "26:20", "text": "Come on. Who among us is a perfect mother?"}}, {"id": "RQ22", "cluster": "D_Oratorical_Summit", "frame": "How can we ...?", "query": "how can we", "fn": "Public speech problem-framing & collective mobilization", "lecture": false, "total": 876, "tv": 57, "film": 28, "speech": 548, "book": 243, "scr_pct": 9.7, "tlk_pct": 62.56, "bk_pct": 27.74, "url": "https://www.xoenglish.com/search/?q=%22how%20can%20we%22", "sample": {"register": "tv", "work": "Downton Abbey", "work_slug": "downton-abbey", "season": 2, "episode": 2, "timestamp": "07:00", "text": "How can we manage a great pre-war house party without a single footman?"}}, {"id": "RQ23", "cluster": "D_Oratorical_Summit", "frame": "Why is it that ...?", "query": "why is it that", "fn": "Oratorical cleft presupposition framing audience inquiry", "lecture": false, "total": 226, "tv": 19, "film": 5, "speech": 135, "book": 67, "scr_pct": 10.62, "tlk_pct": 59.73, "bk_pct": 29.65, "url": "https://www.xoenglish.com/search/?q=%22why%20is%20it%20that%22", "sample": {"register": "tv", "work": "Halt and catch Fire", "work_slug": "halt-and-catch-fire", "season": 1, "episode": 4, "timestamp": "06:15", "text": "Why is it that when Mommy says, \"Wear the socks,\" - you suddenly wear the socks? - Gordon."}}, {"id": "RQ24", "cluster": "D_Oratorical_Summit", "frame": "What's more [adj] than ...?", "query": "what's more", "fn": "Comparative superlative affirmation in public prose", "lecture": true, "total": 247, "tv": 46, "film": 13, "speech": 78, "book": 110, "scr_pct": 23.89, "tlk_pct": 31.58, "bk_pct": 44.53, "url": "https://www.xoenglish.com/search/?q=%22what%27s%20more%22", "sample": {"register": "tv", "work": "Billions", "work_slug": "billions", "season": 1, "episode": 7, "timestamp": "14:31", "text": "What's more important to you, the comp or the work itself?"}}];
+let curCluster = 'ALL';
+const CLBL = {
+  A_Floor_Seizing: 'Floor-Seizing Trap',
+  B_Guilt_Moral: 'Guilt & Moral Flip',
+  C_Local_Polarity: 'Tier-1 Sarcasm',
+  D_Oratorical_Summit: 'TED / Classical Oratory'
+};
+function setFilter(c, btn){
+  curCluster = c;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+function renderCards(){
+  const q = (document.getElementById('qbox').value || '').toLowerCase();
+  const box = document.getElementById('cards');
+  const list = ITEMS.filter(x => (curCluster==='ALL' || x.cluster===curCluster) && (!q || x.frame.toLowerCase().includes(q) || x.fn.toLowerCase().includes(q)));
+  box.innerHTML = list.map(x => {
+    const sTxt = x.sample ? `"${x.sample.text}" — ${x.sample.work}${x.sample.timestamp ? ' @ '+x.sample.timestamp : ''}` : '';
+    return `<article class="rcard">
+      <div class="rtop">
+        <a class="rtitle" href="${x.url}" rel="noopener">${x.frame}${x.lecture ? ' ★' : ''}</a>
+        <span class="tag">${CLBL[x.cluster]}</span>
+      </div>
+      <div class="rfn">${x.fn}</div>
+      <div class="bar">
+        <div class="bsp" style="width:${x.scr_pct}%"></div>
+        <div class="btk" style="width:${x.tlk_pct}%"></div>
+        <div class="bbk" style="width:${x.bk_pct}%"></div>
+      </div>
+      <div class="rmeta">
+        <span><strong>${x.scr_pct}%</strong> TV/Film (${x.tv}+${x.film})</span>
+        <span><strong>${x.tlk_pct}%</strong> Talks (${x.speech})</span>
+        <span><strong>${x.bk_pct}%</strong> Books (${x.book})</span>
+      </div>
+      ${sTxt ? `<div class="quote">${sTxt}</div>` : ''}
+      <div style="margin-top:auto;padding-top:4px;font-size:12.5px"><a href="${x.url}" rel="noopener">Listen to ${x.total} live corpus lines &rarr;</a></div>
+    </article>`;
+  }).join('');
+}
+function runCadence(){
+  const a = document.getElementById('p1').value.trim();
+  const b = document.getElementById('p2').value.trim();
+  const c = document.getElementById('p3').value.trim();
+  const out = document.getElementById('cadenceOut');
+  out.style.display = 'block';
+  let sec = 3;
+  const render = (msg) => {
+    out.innerHTML = `<div style="margin-bottom:8px">"${a} ${b} <strong>${c}</strong>"</div><div style="font-size:13px;color:#34d399;font-weight:700">${msg}</div>`;
+  };
+  render('Hold strategic prosodic silence: 3s remaining...');
+  const iv = setInterval(()=>{
+    sec--;
+    if(sec > 0) render(`Hold strategic prosodic silence: ${sec}s remaining...`);
+    else { clearInterval(iv); render('✓ 3-second pause complete — let the listener self-indict without explaining your question.'); }
+  }, 1000);
+}
+renderCards();
+</script>
+</body>
+</html>
